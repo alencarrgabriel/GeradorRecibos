@@ -9,7 +9,7 @@ from PySide6.QtGui import QIcon
 from data.database import init_db
 from ui.main_window import MainWindow
 from ui.login import LoginDialog
-from data.repositories.sqlite_usuario_repo import ensure_admin
+from ui.primeiro_acesso import garantir_administrador
 from app_paths import load_config, set_data_dir, get_data_dir, get_app_base_dir, get_resource_path
 from backup import BackupManager
 
@@ -90,7 +90,8 @@ def main():
     _configure_data_dir_first_run(app)
     _setup_crash_handler()
     init_db()
-    ensure_admin()
+    if not garantir_administrador():
+        return
 
     # Backup automático silencioso no startup
     if BackupManager.get_backup_path():

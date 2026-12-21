@@ -211,13 +211,9 @@ pip install -r requirements.txt
 python main.py
 ```
 
-### 5. Credenciais padrão
+### 5. Primeiro acesso
 
-| Usuário | Senha | Perfil |
-|---|---|---|
-| `admin` | `admin` | Administrador |
-
-> **⚠️ Importante:** Troque a senha do administrador após o primeiro login em **Cadastro → Usuários**.
+Não existe senha padrão. Na primeira abertura, o sistema pede para criar o usuário administrador e a senha dele (mínimo de 8 caracteres).
 
 ---
 
