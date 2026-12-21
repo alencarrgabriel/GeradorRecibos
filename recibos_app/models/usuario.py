@@ -14,26 +14,6 @@ def _hash_password(password, salt=None):
     return base64.b64encode(dk).decode("utf-8"), base64.b64encode(salt).decode("utf-8")
 
 
-def ensure_admin(username="admin", password="admin"):
-    conn = get_connection()
-    cur = conn.cursor()
-    cur.execute("SELECT id FROM usuarios WHERE username = ?", (username,))
-    row = cur.fetchone()
-    if row:
-        conn.close()
-        return
-    password_hash, salt = _hash_password(password)
-    cur.execute(
-        """
-        INSERT INTO usuarios (username, password_hash, salt, is_admin, ativo)
-        VALUES (?, ?, ?, 1, 1)
-        """,
-        (username, password_hash, salt),
-    )
-    conn.commit()
-    conn.close()
-
-
 def create_usuario(username, password, is_admin):
     password_hash, salt = _hash_password(password)
     conn = get_connection()
